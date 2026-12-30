@@ -1,13 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import yaml from "js-yaml";
+import { JSON_SCHEMA, dump, load } from "js-yaml";
 
 // JSON_SCHEMA keeps dates (publishedAt) as strings instead of YAML Date objects.
 const engines = {
   yaml: {
-    parse: (s) => yaml.load(s, { schema: yaml.JSON_SCHEMA }),
-    stringify: (o) => yaml.dump(o, { schema: yaml.JSON_SCHEMA, lineWidth: -1 }),
+    parse: (s) => load(s, { schema: JSON_SCHEMA }),
+    stringify: (o) => dump(o, { schema: JSON_SCHEMA, lineWidth: -1 }),
+  },
+  // gray-matter's built-in engine eval()s `---js` frontmatter from contributed tips.
+  javascript: {
+    parse: () => {
+      throw new Error("JavaScript frontmatter is not allowed");
+    },
   },
 };
 

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { codeHash } from "./validate.mjs";
 import { STACKS, humanize, parseBody, hashSeed, stableShuffle, parseTip } from "./shared.mjs";
+import { codeHash } from "./similarity.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIST = path.join(ROOT, "dist");
@@ -15,7 +15,7 @@ async function main() {
 
   for (const stack of STACKS) {
     const dir = path.join(ROOT, "tips", stack);
-    let files = [];
+    let files;
     try {
       files = (await fs.readdir(dir)).filter((f) => f.endsWith(".md")).sort();
     } catch {

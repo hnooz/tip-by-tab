@@ -1,6 +1,6 @@
 ---
 // Centered hero copy: eyebrow, title, subtitle, body, CTAs, stats strip.
-import { WEBSTORE_URL } from "@/lib/seo";
+import { WEBSTORE_URL, jsonForScript } from "@/lib/seo";
 
 interface Props {
   totalTips: number;
@@ -55,7 +55,7 @@ const firstStack = stackNames[0] ?? "Laravel";
         >{firstStack}</span
       > engineers. Every new tab shows one tip. Learn one thing, ship better code.
     </p>
-    <script type="application/json" id="stack-cycle-data" set:html={JSON.stringify(stackNames)} />
+    <script type="application/json" id="stack-cycle-data" set:html={jsonForScript(stackNames)} />
 
     <div data-hero="cta" class="flex flex-wrap items-center justify-center gap-3">
       <a

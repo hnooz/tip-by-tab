@@ -1,6 +1,7 @@
 ---
 // Hero tip preview card — xl only, cycles through real tips from the collection.
 import { accentStyle, buildHeroCards, type HeroTip } from "@/lib/hero-tip-card";
+import { jsonForScript } from "@/lib/seo";
 
 interface Props {
   tips: HeroTip[];
@@ -64,7 +65,7 @@ const firstCard = cards[0];
           </div>
         </div>
       </div>
-      <script type="application/json" id="hc-data" set:html={JSON.stringify(cards)} />
+      <script type="application/json" id="hc-data" set:html={jsonForScript(cards)} />
     </div>
   )
 }
