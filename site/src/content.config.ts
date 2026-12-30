@@ -18,7 +18,7 @@ const tips = defineCollection({
       github: z.string().regex(/^[a-zA-Z0-9-]+$/),
       name: z.string().min(2).max(60),
     }),
-    source: z.url().nullish(),
+    source: z.url({ protocol: /^https?$/ }).nullish(),
     publishedAt: z.coerce.date(),
   }),
 });

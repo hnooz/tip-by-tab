@@ -36,7 +36,7 @@ const langMap: Record<string, string> = {
 
 const shikiLang = langMap[language] ?? "text";
 
-let highlighted = "";
+let highlighted: string;
 try {
   highlighted = await codeToHtml(code, {
     lang: shikiLang,

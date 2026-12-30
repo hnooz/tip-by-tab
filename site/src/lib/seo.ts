@@ -15,6 +15,11 @@ export function ogUrl(stack: string): string {
   return new URL(`/og/${stack}.png`, SITE_URL).toString();
 }
 
+// Escaping every `<` keeps contributed text from closing the surrounding <script>.
+export function jsonForScript(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 export function truncate(text: string, max: number): string {
   if (text.length <= max) return text;
   return text.slice(0, max - 1).trimEnd() + "…";

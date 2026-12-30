@@ -9,7 +9,7 @@ async function main() {
 
   for (const stack of STACKS) {
     const dir = path.join(ROOT, "tips", stack);
-    let files = [];
+    let files;
     try {
       files = (await fs.readdir(dir)).filter((f) => f.endsWith(".md")).sort();
     } catch {

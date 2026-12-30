@@ -32,7 +32,7 @@
       },
       "additionalProperties": false
     },
-    "source": { "type": "string", "format": "uri" },
+    "source": { "type": "string", "format": "uri", "pattern": "^https?://" },
     "publishedAt": { "type": "string", "format": "date" }
   },
   "additionalProperties": false

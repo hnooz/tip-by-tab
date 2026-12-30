@@ -10,7 +10,7 @@ import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, jsonForScript } from "@/lib/seo";
 
 interface Props {
   title: string;
@@ -79,15 +79,7 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).toStri
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/social/apple-touch-icon.png" />
 
-    {
-      jsonLd && (
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={JSON.stringify(jsonLd).replace(/<\/script>/gi, "<\\/script>")}
-        />
-      )
-    }
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonForScript(jsonLd)} />}
 
     <!-- Theme: read from localStorage before paint to avoid flash -->
     <script is:inline>
