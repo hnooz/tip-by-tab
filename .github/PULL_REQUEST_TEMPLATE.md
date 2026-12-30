@@ -14,5 +14,3 @@
 <!-- One sentence: what non-obvious thing does a reader learn? -->
 
 ## Why is this non-obvious?
-
-<!-- What footgun, hidden behavior, or tradeoff does this reveal? -->
